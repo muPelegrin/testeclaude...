@@ -1,0 +1,229 @@
+.bg {
+  background: var(--black);
+}
+.bg__pin {
+  position: relative;
+  min-height: 100svh;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  padding-block: 6rem 3rem;
+}
+.bg.is-anim .bg__pin {
+  height: 100svh;
+  min-height: 620px;
+}
+.bg__bg {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.bg__bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.55;
+  will-change: transform;
+}
+.bg__shade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, var(--black) 0%, rgba(13, 15, 16, 0.78) 46%, rgba(13, 15, 16, 0.5) 100%),
+    linear-gradient(0deg, var(--black) 0%, transparent 25%, transparent 75%, var(--black) 100%);
+}
+.bg__stage {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+.bg__stage .stage-fallback img {
+  width: min(60vw, 460px);
+}
+.bg__copy {
+  position: relative;
+  z-index: 4;
+  display: grid;
+  gap: 1.4rem;
+}
+.bg__copy > * {
+  max-width: 34rem;
+}
+.bg__copy .h-lg {
+  font-size: clamp(3.2rem, 8vw, 8rem);
+}
+.bg__lead {
+  font-size: 1rem;
+}
+
+.layers {
+  display: none;
+  margin-top: 0.6rem;
+  border-top: 1px solid var(--line);
+}
+.layers li {
+  display: grid;
+  grid-template-columns: 2.4rem 1fr;
+  align-items: baseline;
+  gap: 0 0.8rem;
+  padding: 0.65rem 0;
+  border-bottom: 1px solid var(--line);
+  color: rgba(247, 247, 245, 0.45);
+  transition: color 0.4s var(--ease), padding 0.5s var(--ease);
+}
+.layers__n {
+  font-family: var(--f-head);
+  font-weight: 700;
+  font-size: 0.7rem;
+  letter-spacing: 0.16em;
+}
+.layers__name {
+  font-family: var(--f-head);
+  font-weight: 800;
+  text-transform: uppercase;
+  font-size: 0.95rem;
+  letter-spacing: 0.04em;
+}
+.layers__note {
+  grid-column: 2;
+  font-size: 0.82rem;
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: max-height 0.5s var(--ease), opacity 0.5s;
+}
+.layers li.is-on {
+  color: var(--white);
+  padding-left: 0.6rem;
+}
+.layers li.is-on .layers__n {
+  color: var(--red);
+}
+.layers li.is-on .layers__note {
+  max-height: 3rem;
+  opacity: 1;
+  color: var(--gray);
+}
+.bg__now {
+  display: grid;
+  gap: 0.2rem;
+  padding: 0.9rem 1.1rem;
+  border-left: 3px solid var(--red);
+  background: rgba(13, 15, 16, 0.7);
+  backdrop-filter: blur(6px);
+}
+.bg__now b {
+  font-family: var(--f-head);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-size: 0.9rem;
+}
+.bg__now span {
+  color: var(--gray);
+  font-size: 0.85rem;
+}
+
+.bg:not(.is-anim) .bg__stage {
+  position: relative;
+  height: 60svh;
+}
+.bg:not(.is-anim) .bg__pin {
+  display: grid;
+}
+.bg:not(.is-anim) .layers {
+  display: block;
+}
+.bg:not(.is-anim) .layers__note {
+  max-height: 3rem;
+  opacity: 1;
+}
+.bg:not(.is-anim) .bg__now {
+  display: none;
+}
+
+@media (min-width: 900px) {
+  .layers {
+    display: block;
+  }
+  .bg__now {
+    display: none;
+  }
+  .bg__copy > * {
+    max-width: 30rem;
+  }
+}
+@media (max-width: 899px) {
+  .bg__copy {
+    align-self: end;
+  }
+  .bg.is-anim .bg__stage {
+    inset: 0 0 38% 0;
+  }
+  .bg__shade {
+    background: linear-gradient(0deg, var(--black) 25%, rgba(13, 15, 16, 0.55) 60%, rgba(13, 15, 16, 0.75));
+  }
+  .bg__lead {
+    display: none;
+  }
+}
+
+/* pós-pin */
+.bg__photos {
+  display: grid;
+  gap: 1.5rem;
+  padding-block: clamp(4rem, 9vw, 9rem);
+}
+.bg__zoom {
+  will-change: transform;
+}
+.bg__zoom .pimg {
+  aspect-ratio: 4 / 3;
+  border-radius: 6px;
+  box-shadow: 0 50px 90px -40px #000;
+}
+@media (min-width: 900px) {
+  .bg__photos {
+    grid-template-columns: 1.2fr 1fr 1.1fr;
+    align-items: center;
+    gap: 3rem;
+  }
+  .bg__zoom--2 .pimg {
+    aspect-ratio: 4 / 5;
+  }
+  .bg__zoom--3 .pimg {
+    aspect-ratio: 1;
+  }
+}
+.sig {
+  padding-bottom: clamp(4rem, 8vw, 7rem);
+  display: grid;
+  gap: 1.5rem;
+}
+.sig ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 1.8rem;
+}
+.sig li {
+  font-family: var(--f-display);
+  font-size: clamp(1.9rem, 4.5vw, 3.6rem);
+  text-transform: uppercase;
+  line-height: 1.1;
+  color: var(--white);
+  transition: color 0.3s, transform 0.4s var(--ease);
+}
+.sig li:hover {
+  color: var(--red);
+  transform: translateY(-4px);
+}
+.bg__after {
+  overflow: clip;
+}
+
+@media (min-width: 900px) {
+  .bg__stage .stage-fallback {
+    justify-content: end;
+    padding-right: 8vw;
+  }
+}

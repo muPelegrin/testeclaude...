@@ -1,0 +1,124 @@
+.exp {
+  overflow: hidden;
+  position: relative;
+  z-index: 5;
+  background: var(--black);
+}
+.exp__float {
+  position: absolute;
+  pointer-events: none;
+  user-select: none;
+  font-family: var(--f-display);
+}
+.exp__float--a {
+  left: -3vw;
+  top: 14%;
+  font-size: clamp(10rem, 30vw, 36rem);
+  line-height: 0.8;
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(247, 247, 245, 0.06);
+}
+.exp__float--b {
+  right: 6%;
+  top: 8%;
+  font-size: clamp(5rem, 12vw, 12rem);
+  color: var(--red);
+  opacity: 0.18;
+}
+.exp__grid {
+  position: relative;
+  display: grid;
+  gap: 4rem;
+  grid-template-columns: 1fr;
+  align-items: start;
+}
+.exp__copy {
+  display: grid;
+  gap: 2rem;
+  align-content: start;
+}
+.exp__title {
+  font-size: clamp(3.4rem, 9vw, 9rem);
+}
+.exp__text {
+  display: grid;
+  gap: 1.4rem;
+  max-width: 34rem;
+}
+.exp__photos {
+  position: relative;
+  min-height: clamp(520px, 120vw, 760px);
+}
+.exp__ph {
+  position: absolute;
+  border-radius: 6px;
+  box-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.9);
+}
+.exp__ph--1 {
+  left: 0;
+  top: 0;
+  width: 78%;
+  aspect-ratio: 4 / 5;
+}
+.exp__ph--2 {
+  right: 0;
+  top: 24%;
+  width: 46%;
+  aspect-ratio: 1;
+  border: 8px solid var(--black);
+}
+.exp__ph--3 {
+  right: 8%;
+  bottom: 0;
+  width: 52%;
+  aspect-ratio: 5 / 4;
+  border: 8px solid var(--black);
+}
+.facts {
+  margin-top: clamp(4rem, 9vw, 8rem);
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  border-top: 1px solid var(--line);
+}
+.fact {
+  padding: 2rem 1rem 2rem 0;
+  border-bottom: 1px solid var(--line);
+  display: grid;
+  gap: 0.5rem;
+}
+.fact strong {
+  font-size: clamp(3.4rem, 8vw, 7rem);
+  line-height: 0.9;
+  font-weight: 400;
+  color: var(--white);
+}
+.fact > span {
+  color: var(--gray);
+  font-size: 0.92rem;
+  max-width: 16rem;
+  line-height: 1.4;
+}
+.facts__note {
+  margin-top: 1rem;
+  font-size: 0.8rem;
+}
+@media (min-width: 900px) {
+  .exp__grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+  }
+  .exp__copy {
+    position: sticky;
+    top: 18vh;
+  }
+  .exp__photos {
+    min-height: 840px;
+  }
+  .facts {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .fact + .fact {
+    padding-left: 2rem;
+    border-left: 1px solid var(--line);
+  }
+}

@@ -1,0 +1,105 @@
+.tbl {
+  overflow: hidden;
+  background: linear-gradient(180deg, var(--black), var(--graphite) 50%, var(--black));
+}
+.tbl__word {
+  position: absolute;
+  top: 6%;
+  left: 0;
+  font-family: var(--f-display);
+  font-size: clamp(10rem, 26vw, 30rem);
+  line-height: 0.8;
+  white-space: nowrap;
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(247, 247, 245, 0.05);
+  pointer-events: none;
+  user-select: none;
+}
+.tbl__head {
+  position: relative;
+  display: grid;
+  gap: 2rem;
+  margin-bottom: clamp(3rem, 7vw, 6rem);
+  align-items: end;
+}
+.tbl__head > div {
+  display: grid;
+  gap: 1.6rem;
+}
+.tbl__head .h-lg {
+  font-size: clamp(3.2rem, 8vw, 8rem);
+}
+.gal {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+}
+.gal__item {
+  margin: 0;
+  position: relative;
+}
+.gal__item .pimg {
+  aspect-ratio: 4 / 5;
+  border-radius: 4px;
+  box-shadow: 0 40px 80px -40px #000;
+}
+.gal__cap {
+  position: absolute;
+  left: 0.6rem;
+  bottom: -0.5rem;
+  background: var(--black);
+  padding: 0.4rem 0.8rem;
+  font-family: var(--f-head);
+  font-weight: 700;
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  border-left: 3px solid var(--red);
+  z-index: 3;
+}
+.gal__item--g1 .pimg,
+.gal__item--g4 .pimg,
+.gal__item--g6 .pimg {
+  aspect-ratio: 1;
+}
+.tbl__cta {
+  margin-top: clamp(4rem, 9vw, 8rem);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.6rem 3rem;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid var(--line);
+  padding-top: 2.4rem;
+}
+.tbl__cta .display {
+  font-size: clamp(2rem, 4.6vw, 3.8rem);
+  max-width: 24ch;
+  line-height: 0.95;
+}
+@media (min-width: 900px) {
+  .tbl__head {
+    grid-template-columns: 1.3fr 1fr;
+  }
+  .gal {
+    grid-template-columns: repeat(12, 1fr);
+    gap: 3.2rem 1.6rem;
+    align-items: start;
+  }
+  .gal__item--g1 { grid-column: 1 / 6; }
+  .gal__item--g2 { grid-column: 7 / 12; margin-top: 8rem; }
+  .gal__item--g3 { grid-column: 2 / 6; margin-top: -2rem; }
+  .gal__item--g4 { grid-column: 7 / 10; margin-top: 3rem; }
+  .gal__item--g5 { grid-column: 10 / 13; margin-top: -5rem; }
+  .gal__item--g6 { grid-column: 1 / 5; margin-top: 2rem; }
+  .gal__item--g7 { grid-column: 5 / 9; margin-top: 7rem; }
+  .gal__item--g8 { grid-column: 9 / 13; margin-top: 1rem; }
+  .gal__item--g5 .pimg,
+  .gal__item--g8 .pimg {
+    aspect-ratio: 3 / 4;
+  }
+  .gal__item--g7 .pimg {
+    aspect-ratio: 1;
+  }
+}

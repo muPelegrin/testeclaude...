@@ -1,0 +1,234 @@
+:root {
+  --black: #0d0f10;
+  --graphite: #191b1e;
+  --graphite-2: #232629;
+  --red: #e52d3d;
+  --red-d: #a7192c;
+  --white: #f7f7f5;
+  --gray: #a5a5a5;
+  --gold: #d6a34a;
+  --line: rgba(247, 247, 245, 0.12);
+
+  --f-display: 'Bebas Neue', 'Oswald', Impact, 'Arial Narrow', sans-serif;
+  --f-head: 'Montserrat Variable', 'Montserrat', system-ui, sans-serif;
+  --f-body: 'Inter Variable', 'Inter', system-ui, sans-serif;
+
+  --pad: clamp(1.25rem, 4vw, 4rem);
+  --maxw: 1440px;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --nav-h: 84px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: auto;
+}
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+body {
+  margin: 0;
+  background: var(--black);
+  color: var(--white);
+  font-family: var(--f-body);
+  font-size: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
+body.menu-open {
+  overflow: hidden;
+}
+img {
+  display: block;
+  max-width: 100%;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+::selection {
+  background: var(--red);
+  color: var(--white);
+}
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+/* granulado de filme, discreto */
+body::after {
+  content: '';
+  position: fixed;
+  inset: -50%;
+  z-index: 90;
+  pointer-events: none;
+  opacity: 0.045;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+.skip {
+  position: fixed;
+  left: 1rem;
+  top: -4rem;
+  z-index: 200;
+  background: var(--white);
+  color: var(--black);
+  padding: 0.7rem 1rem;
+  border-radius: 8px;
+  font-weight: 700;
+  transition: top 0.2s;
+}
+.skip:focus {
+  top: 1rem;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--maxw);
+  margin-inline: auto;
+  padding-inline: var(--pad);
+}
+
+/* tipografia */
+.kicker {
+  font-family: var(--f-head);
+  font-weight: 700;
+  font-size: 0.78rem;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--red);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+.kicker::before {
+  content: '';
+  width: 2.4rem;
+  height: 2px;
+  background: currentColor;
+}
+.display {
+  font-family: var(--f-display);
+  font-weight: 400;
+  text-transform: uppercase;
+  line-height: 0.88;
+  letter-spacing: 0.01em;
+}
+.h-xl {
+  font-size: clamp(3.6rem, 10.5vw, 10.5rem);
+}
+.h-lg {
+  font-size: clamp(3rem, 8vw, 8rem);
+}
+.lead {
+  font-family: var(--f-body);
+  font-size: clamp(1.05rem, 1rem + 0.35vw, 1.3rem);
+  color: rgba(247, 247, 245, 0.82);
+  max-width: 38rem;
+}
+.muted {
+  color: var(--gray);
+}
+
+/* títulos animados */
+.reveal {
+  display: block;
+}
+.reveal__line {
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  padding: 0.04em 0;
+  margin: -0.04em 0;
+}
+.reveal__line.is-accent {
+  color: var(--red);
+}
+.reveal__word {
+  display: inline-block;
+  white-space: nowrap;
+}
+.ch {
+  display: inline-block;
+  will-change: transform;
+}
+
+/* imagens com parallax */
+.pimg {
+  position: relative;
+  overflow: hidden;
+  background: var(--graphite);
+  isolation: isolate;
+}
+.pimg img {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.9s var(--ease);
+  will-change: transform;
+}
+.pimg img.is-loaded {
+  opacity: 1;
+}
+
+/* seções */
+section {
+  position: relative;
+}
+.section-pad {
+  padding-block: clamp(5rem, 11vw, 11rem);
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}

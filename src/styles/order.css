@@ -1,0 +1,123 @@
+.ord {
+  overflow: hidden;
+  background:
+    radial-gradient(80% 70% at 85% 0%, rgba(167, 25, 44, 0.55), transparent 60%),
+    radial-gradient(60% 60% at 0% 100%, rgba(229, 45, 61, 0.18), transparent 70%),
+    var(--black);
+}
+.ord__inner {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  gap: 1.8rem;
+}
+.ord__title {
+  font-size: clamp(4rem, 13vw, 13rem);
+  line-height: 0.82;
+}
+.ord__ph {
+  position: absolute;
+  z-index: 1;
+  display: none;
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: 0 50px 90px -30px #000;
+}
+.ord__ph .pimg {
+  width: 100%;
+  height: 100%;
+}
+.ord__ph--a {
+  right: 4%;
+  top: 8%;
+  width: min(22vw, 320px);
+  aspect-ratio: 4 / 5;
+}
+.ord__ph--b {
+  right: 17%;
+  top: 38%;
+  width: min(16vw, 240px);
+  aspect-ratio: 1;
+}
+.ord__ways {
+  margin-top: 1.6rem;
+  display: grid;
+  gap: 1.2rem;
+}
+.ord__way {
+  display: grid;
+  gap: 1rem;
+  align-content: start;
+  justify-items: start;
+  padding: clamp(1.5rem, 3.5vw, 2.6rem);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: rgba(13, 15, 16, 0.6);
+  backdrop-filter: blur(10px);
+}
+.ord__way--main {
+  border-color: rgba(229, 45, 61, 0.55);
+  background: linear-gradient(160deg, rgba(229, 45, 61, 0.16), rgba(13, 15, 16, 0.7));
+}
+.ord__way h3 {
+  font-family: var(--f-display);
+  font-weight: 400;
+  text-transform: uppercase;
+  font-size: clamp(2.2rem, 4vw, 3.2rem);
+  line-height: 1;
+}
+.ord__way p {
+  color: rgba(247, 247, 245, 0.78);
+  max-width: 26rem;
+}
+.ord__ico {
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--red);
+}
+.ord__way:not(.ord__way--main) .ord__ico {
+  background: var(--white);
+  color: var(--black);
+}
+.ord__phone {
+  font-family: var(--f-head);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--gray);
+  font-size: 0.9rem;
+}
+.ord__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 2rem;
+  font-size: 0.92rem;
+  margin-top: 0.6rem;
+}
+.ord__meta li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.ord__meta li + li::before {
+  content: '';
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--red);
+  margin-right: 1rem;
+}
+.ord__meta li:first-child::before {
+  display: none;
+}
+@media (min-width: 900px) {
+  .ord__ways {
+    grid-template-columns: 1.15fr 1fr;
+    max-width: 62rem;
+  }
+  .ord__ph {
+    display: block;
+  }
+}
